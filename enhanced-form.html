@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced HTML5 Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        video, audio {
+            width: 100%;
+            margin: 10px 0;
+        }
+        fieldset {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        legend {
+            padding: 0 10px;
+            font-weight: bold;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[type="checkbox"], input[type="radio"] {
+            width: auto;
+            margin-right: 10px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .inline-label {
+            display: inline;
+        }
+        .form-row {
+            margin-bottom: 15px;
+        }
+        .required:after {
+            content: " *";
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Enhanced HTML5 Demonstration</h1>
+        <p>This page showcases HTML5 features including lists, tables, media, and forms with validation.</p>
+    </header>
+
+    <section id="lists-section">
+        <h2>Lists in HTML</h2>
+        
+        <h3>Unordered List (Features)</h3>
+        <ul>
+            <li>Semantic HTML5 elements</li>
+            <li>Accessible forms</li>
+            <li>Native validation</li>
+            <li>Responsive design</li>
+        </ul>
+        
+        <h3>Ordered List (Steps to Submit)</h3>
+        <ol>
+            <li>Fill out the form</li>
+            <li>Check your information</li>
+            <li>Click submit</li>
+            <li>Wait for confirmation</li>
+        </ol>
+        
+        <h3>Description List (Terminology)</h3>
+        <dl>
+            <dt>HTML5</dt>
+            <dd>The latest version of HyperText Markup Language</dd>
+            
+            <dt>Semantic</dt>
+            <dd>Elements that clearly describe their meaning to browser and developer</dd>
+            
+            <dt>Validation</dt>
+            <dd>The process of ensuring data is correctly formatted before submission</dd>
+        </dl>
+    </section>
+
+    <section id="tables-section">
+        <h2>HTML Tables</h2>
+        
+        <table>
+            <caption>Sample Product Pricing</caption>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>HTML5 Guide</td>
+                    <td>Books</td>
+                    <td>$29.99</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td>CSS3 Masterclass</td>
+                    <td>Courses</td>
+                    <td>$49.99</td>
+                    <td>In Stock</td>
+                </tr>
+                <tr>
+                    <td>JavaScript Essentials</td>
+                    <td>Courses</td>
+                    <td>$39.99</td>
+                    <td>Out of Stock</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">Total Items</td>
+                    <td>3</td>
+                </tr>
+            </tfoot>
+        </table>
+    </section>
+
+    <section id="media-section">
+        <h2>HTML5 Media Elements</h2>
+        
+        <h3>Image</h3>
+        <figure>
+            <img src="https://via.placeholder.com/800x400" alt="Sample placeholder image">
+            <figcaption>Sample image using placeholder service</figcaption>
+        </figure>
+        
+        <h3>Audio</h3>
+        <audio controls>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+        
+        <h3>Video</h3>
+        <video controls width="800" poster="https://via.placeholder.com/800x450">
+            <source src="https://samplelib.com/lib/preview/mp4/sample-5s.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+
+    <section id="form-section">
+        <h2>HTML5 Form with Validation</h2>
+        
+        <form id="registration-form" action="/submit" method="post" novalidate>
+            <fieldset>
+                <legend><span class="required">Personal Information</span></legend>
+                
+                <div class="form-row">
+                    <label for="fullname" class="required">Full Name</label>
+                    <input type="text" id="fullname" name="fullname" required minlength="3" 
+                           placeholder="Enter your full name" autocomplete="name">
+                </div>
+                
+                <div class="form-row">
+                    <label for="email" class="required">Email Address</label>
+                    <input type="email" id="email" name="email" required 
+                           placeholder="example@domain.com" autocomplete="email">
+                </div>
+                
+                <div class="form-row">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" 
+                           placeholder="123-456-7890" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                           title="Please enter a phone number in the format: 123-456-7890">
+                </div>
+                
+                <div class="form-row">
+                    <label for="birthdate">Date of Birth</label>
+                    <input type="date" id="birthdate" name="birthdate" 
+                           min="1900-01-01" max="2023-12-31">
+                </div>
+                
+                <div class="form-row">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" min="18" max="120" 
+                           placeholder="Must be 18 or older">
+                </div>
+            </fieldset>
+            
+            <fieldset>
+                <legend>Account Details</legend>
+                
+                <div class="form-row">
+                    <label for="username" class="required">Username</label>
+                    <input type="text" id="username" name="username" required 
+                           minlength="4" maxlength="20" placeholder="4-20 characters"
+                           pattern="[a-zA-Z0-9]+" title="Letters and numbers only, no spaces">
+                </div>
+                
+                <div class="form-row">
+                    <label for="password" class="required">Password</label>
+                    <input type="password" id="password" name="password" required 
+                           minlength="8" placeholder="Minimum 8 characters">
+                </div>
+                
+                <div class="form-row">
+                    <label for="confirm-password" class="required">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required 
+                           placeholder="Re-enter your password">
+                </div>
+                
+                <div class="form-row">
+                    <label for="website">Website (optional)</label>
+                    <input type="url" id="website" name="website" 
+                           placeholder="https://example.com">
+                </div>
+            </fieldset>
+            
+            <fieldset>
+                <legend>Preferences</legend>
+                
+                <div class="form-row">
+                    <label>Favorite Color</label>
+                    <input type="color" id="color" name="color" value="#3366ff">
+                </div>
+                
+                <div class="form-row">
+                    <label for="newsletter">Subscribe to newsletter?</label>
+                    <select id="newsletter" name="newsletter">
+                        <option value="yes">Yes, please</option>
+                        <option value="no">No, thanks</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <label>Preferred Contact Method</label>
+                    <div>
+                        <input type="radio" id="contact-email" name="contact" value="email" checked>
+                        <label for="contact-email" class="inline-label">Email</label>
+                        
+                        <input type="radio" id="contact-phone" name="contact" value="phone">
+                        <label for="contact-phone" class="inline-label">Phone</label>
+                        
+                        <input type="radio" id="contact-mail" name="contact" value="mail">
+                        <label for="contact-mail" class="inline-label">Mail</label>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <label>Interests (select all that apply)</label>
+                    <div>
+                        <input type="checkbox" id="interest-web" name="interest" value="web">
+                        <label for="interest-web" class="inline-label">Web Development</label><br>
+                        
+                        <input type="checkbox" id="interest-design" name="interest" value="design">
+                        <label for="interest-design" class="inline-label">Design</label><br>
+                        
+                        <input type="checkbox" id="interest-mobile" name="interest" value="mobile">
+                        <label for="interest-mobile" class="inline-label">Mobile Apps</label><br>
+                        
+                        <input type="checkbox" id="interest-data" name="interest" value="data">
+                        <label for="interest-data" class="inline-label">Data Science</label>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <label for="bio">Short Bio</label>
+                    <textarea id="bio" name="bio" rows="4" 
+                              placeholder="Tell us a little about yourself"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <label for="avatar">Profile Picture</label>
+                    <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg">
+                </div>
+            </fieldset>
+            
+            <fieldset>
+                <legend>Additional Information</legend>
+                
+                <div class="form-row">
+                    <label for="experience">Years of Experience</label>
+                    <input type="range" id="experience" name="experience" min="0" max="20" value="5">
+                    <output for="experience" id="experience-output">5</output>
+                    <script>
+                        // This minimal script is just for the range output display
+                        document.getElementById('experience').addEventListener('input', function() {
+                            document.getElementById('experience-output').value = this.value;
+                        });
+                    </script>
+                </div>
+                
+                <div class="form-row">
+                    <label for="reference">How did you hear about us?</label>
+                    <input type="text" id="reference" name="reference" list="reference-options">
+                    <datalist id="reference-options">
+                        <option value="Search Engine">
+                        <option value="Social Media">
+                        <option value="Friend">
+                        <option value="Advertisement">
+                        <option value="Other">
+                    </datalist>
+                </div>
+                
+                <div class="form-row">
+                    <label for="feedback">Feedback</label>
+                    <textarea id="feedback" name="feedback" rows="3" 
+                              placeholder="Any comments or suggestions"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <label for="readonly-field">Readonly Field (example)</label>
+                    <input type="text" id="readonly-field" name="readonly-field" 
+                           value="This value cannot be changed" readonly>
+                </div>
+            </fieldset>
+            
+            <div class="form-row">
+                <button type="submit">Submit Form</button>
+                <button type="reset">Reset Form</button>
+            </div>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 HTML5 Form Demonstration. All rights reserved.</p>
+    </footer>
+</body>
+</html>
